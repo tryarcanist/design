@@ -1,0 +1,43 @@
+{
+  "name": "@arcanist/design",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Arcanist design language: CSS tokens, fonts, plain CSS components, and Tailwind bridge.",
+  "exports": {
+    "./base.css": "./base.css",
+    "./primitives.css": "./primitives.css",
+    "./color.css": "./color.css",
+    "./radius.css": "./radius.css",
+    "./border.css": "./border.css",
+    "./fonts.css": "./fonts.css",
+    "./components.css": "./components.css",
+    "./tailwind.css": "./tailwind.css",
+    "./fonts/*": "./fonts/*",
+    "./css.js": {
+      "types": "./css.d.ts",
+      "import": "./css.js"
+    },
+    "./fonts.js": {
+      "types": "./fonts.d.ts",
+      "import": "./fonts.js"
+    }
+  },
+  "files": [
+    "*.css",
+    "*.js",
+    "*.d.ts",
+    "fonts/*"
+  ],
+  "peerDependencies": {
+    "tailwindcss": "^4.2.1"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node --test test/design.test.mjs"
+  }
+}

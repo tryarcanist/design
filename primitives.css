@@ -1,0 +1,35 @@
+:root {
+  --ink-0: #420d12;
+  --ink-1: #69121b;
+  --ink-2: #774947;
+  --ink-line: #5f161826;
+
+  --paper-0: #ffe8d7;
+  --paper-1: #fff5eb;
+  --paper-2: #f9e9dd;
+  --paper-3: #fffaf5;
+  --peach: #ffcdb4;
+  --sky: linear-gradient(
+    #300308,
+    #520511 25%,
+    #800f19 49%,
+    #c42e1e 63%,
+    #fa6337 70%,
+    #ffb285 79%,
+    #ffe1c6 86%,
+    var(--paper-0)
+  );
+
+  /* Legacy names for the public shell and docs. */
+  --paper-public-0: var(--paper-0);
+  --paper-public-1: var(--paper-2);
+  --gold-0: var(--peach);
+  --gold-1: #ffb285;
+  --bronze-0: var(--ink-0);
+  --bronze-1: var(--ink-1);
+  --bronze-2: #800f19;
+
+  --rust-1: #9b3022;
+  --green-0: #2f643a;
+  --white: #ffffff;
+}

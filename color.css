@@ -1,0 +1,61 @@
+/* Color roles, --{property}-{role}[-{state}]; each is a primitive or a primitive at an opacity. */
+
+:root {
+  /* Surfaces - paper page, cream cards, warm inset areas, and light overlays. */
+  --surface-page: var(--paper-0);
+  --surface-container: var(--paper-1); /* cards, panels */
+  --surface-nested: var(--paper-2); /* nested containers, hover rows */
+  --surface-overlay: var(--paper-3); /* popovers, modals */
+
+  --bg-flag: var(--peach);
+  --bg-hero-gradient: var(--sky);
+
+  /* Foreground. `fg-*`, not `text-*`: Tailwind owns `--text-*` for font sizes. */
+  --fg-primary: var(--ink-0);
+  --fg-secondary: var(--ink-1);
+  --fg-muted: var(--ink-2); /* tertiary, placeholder */
+  --fg-inverse: var(--paper-3); /* on ink fills */
+  --fg-link: var(--ink-1);
+
+  /* Borders - ink at rising opacity, so each step reads on every surface. */
+  --border-default: var(--ink-line); /* hairlines, card edges */
+  --border-strong: color-mix(in srgb, var(--ink-0) 28%, transparent); /* inputs, interactive rest */
+  --border-hover: color-mix(in srgb, var(--ink-0) 50%, transparent);
+  --border-focus: var(--ink-1); /* focus + active */
+
+  /* Action - burgundy with a paper label, shared by buttons and action links. */
+  --bg-action-primary: var(--ink-1);
+  --bg-action-primary-hover: var(--ink-0);
+  --fg-on-action-primary: var(--paper-1);
+
+  /* Text selection - peach highlight with ink text. */
+  --bg-text-selection: var(--bg-flag);
+  --fg-text-selection: var(--ink-0);
+
+  /* Selected - checked controls, selected tabs, the chosen plan. */
+  --bg-selected-tint: color-mix(in srgb, var(--ink-1) 8%, transparent);
+
+  /* Live - liveness and focus only: running states, selection bars. */
+  --bg-live: var(--bronze-2);
+  --bg-live-hover: var(--bronze-1); /* darker on paper */
+  --bg-live-active: var(--bronze-0); /* pressed, dense fills */
+  --bg-live-tint: color-mix(in srgb, var(--bronze-2) 10%, transparent);
+  --border-live: color-mix(in srgb, var(--bronze-2) 45%, transparent);
+  --fg-on-live: var(--paper-3);
+
+  /* Critical - blocked and failed states only. */
+  --fg-critical: var(--rust-1);
+  --bg-critical: color-mix(in srgb, var(--rust-1) 8%, transparent);
+  --bg-critical-hover: color-mix(in srgb, var(--rust-1) 14%, transparent);
+  --border-critical: color-mix(in srgb, var(--rust-1) 40%, transparent);
+
+  /* Success - terminal success only (completed, merged, passed). */
+  --fg-success: var(--green-0);
+  --bg-success: color-mix(in srgb, var(--green-0) 8%, transparent);
+  --border-success: color-mix(in srgb, var(--green-0) 40%, transparent);
+
+  /* Warning */
+  --fg-warning: var(--ink-1);
+  --bg-warning: color-mix(in srgb, var(--ink-0) 5%, transparent);
+  --border-warning: color-mix(in srgb, var(--ink-0) 35%, transparent);
+}

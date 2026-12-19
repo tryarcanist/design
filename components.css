@@ -1,0 +1,159 @@
+/*
+ * Arcanist plain CSS components: the base document layer and shared classes, no framework.
+ * Import after base.css, primitives.css, color.css, radius.css, border.css (and fonts.css).
+ * Every class carries the `arc-` prefix so it never collides with Tailwind or app classes.
+ * Every color, radius, stroke, font, and motion value reads a token; no raw colors here.
+ */
+
+/* Base document layer. */
+:root { color-scheme: light; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--surface-page); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100dvh;
+  background: var(--surface-page); color: var(--fg-primary);
+  font: 400 16px/1.6 var(--font-sans); font-feature-settings: "cv01", "ss03";
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3 { margin: 0; font-family: var(--font-sans); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; text-wrap: balance; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.03em; font-synthesis: none; }
+h3 { font-size: 16px; line-height: 1.4; letter-spacing: 0; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+code { font-family: var(--font-mono); font-feature-settings: "tnum", "zero"; }
+a {
+  color: var(--fg-link); text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 4px;
+  transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
+}
+a:hover { color: var(--fg-primary); text-decoration-color: currentColor; }
+::selection { background: var(--bg-text-selection); color: var(--fg-text-selection); }
+:focus-visible { outline: var(--stroke-focus) solid var(--border-focus); outline-offset: 2px; }
+:is(button, a, input, select, textarea) { touch-action: manipulation; }
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+
+/* Visually hidden, still read by screen readers. */
+.arc-vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.arc-wordmark { margin: 0; font: 400 24px/1 var(--font-display); letter-spacing: -0.03em; color: var(--fg-primary); font-synthesis: none; }
+
+/* Buttons: secondary (outlined) by default; --primary is the burgundy fill, --danger the critical outline. */
+.arc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; max-width: 100%; flex-shrink: 0;
+  min-height: 36px; padding: 0 16px; border: var(--stroke-default) solid var(--border-hover); border-radius: var(--radius-control);
+  background: transparent; color: var(--fg-secondary); font: 500 14px/1.3 var(--font-sans); letter-spacing: -0.01em;
+  text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-med) var(--ease-out);
+}
+.arc-btn:not(:disabled):hover { background: var(--surface-page); color: var(--fg-secondary); }
+.arc-btn:not(:disabled):active { background: var(--bg-flag); }
+.arc-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.arc-btn--primary { border-color: var(--bg-action-primary); background: var(--bg-action-primary); color: var(--fg-on-action-primary); }
+.arc-btn--primary:not(:disabled):hover { border-color: var(--bg-action-primary-hover); background: var(--bg-action-primary-hover); color: var(--fg-on-action-primary); transform: translateY(-2px); }
+.arc-btn--primary:not(:disabled):active { background: var(--bg-action-primary-hover); transform: none; }
+.arc-btn--danger { border-color: var(--border-critical); color: var(--fg-critical); }
+.arc-btn--danger:not(:disabled):hover { border-color: var(--fg-critical); background: var(--bg-critical); color: var(--fg-critical); }
+.arc-btn--danger:not(:disabled):active { background: var(--bg-critical-hover); }
+.arc-btn--danger-solid { border-color: var(--fg-critical); background: var(--fg-critical); color: var(--surface-container); }
+.arc-btn--danger-solid:not(:disabled):hover { border-color: var(--fg-primary); background: var(--fg-primary); color: var(--surface-container); }
+.arc-btn--danger-solid:not(:disabled):active { border-color: var(--fg-primary); background: var(--fg-primary); }
+.arc-btn--sm { min-height: 32px; padding: 0 12px; font-size: 13px; }
+.arc-btn--lg { min-height: 44px; padding: 0 20px; font-size: 16px; }
+.arc-btn--wide { display: flex; width: 100%; min-height: 48px; font-size: 16px; }
+
+/* A button that reads as an inline link. */
+.arc-linkish {
+  display: inline; min-height: 0; padding: 0; border: 0; background: none; color: var(--fg-link); font: inherit;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 4px; cursor: pointer;
+}
+.arc-linkish:hover { color: var(--fg-primary); text-decoration-color: currentColor; }
+.arc-linkish:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Text fields. The resting border is the hover ink, for a 3:1 edge on the card. */
+.arc-field {
+  width: 100%; min-width: 0; min-height: 44px; padding: 0 12px;
+  border: var(--stroke-default) solid var(--border-hover); border-radius: var(--radius-control);
+  background: var(--surface-container); color: var(--fg-primary); font: 400 14px/1.4 var(--font-sans);
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+.arc-field::placeholder { color: var(--fg-muted); opacity: 1; }
+.arc-field:not(:disabled):not([aria-invalid="true"]):hover { border-color: var(--border-focus); }
+.arc-field:focus-visible { border-color: var(--border-focus); }
+.arc-field[aria-invalid="true"] { border-color: var(--fg-critical); }
+.arc-field:disabled { opacity: 0.4; cursor: not-allowed; }
+.arc-label { display: block; margin: 0 0 8px; font: 500 14px/1.4 var(--font-sans); color: var(--fg-primary); }
+
+.arc-card { background: var(--surface-container); border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-container); }
+
+.arc-badge {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 8px;
+  border: var(--stroke-default) solid var(--border-default); border-radius: var(--radius-control);
+  background: var(--surface-nested); color: var(--fg-primary); font: 500 12px/1.3 var(--font-sans); letter-spacing: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+}
+.arc-badge--success { border-color: var(--border-success); background: var(--bg-success); color: var(--fg-success); }
+.arc-badge--critical { border-color: var(--border-critical); background: var(--bg-critical); color: var(--fg-critical); }
+.arc-badge--warning { border-color: var(--border-warning); background: var(--bg-warning); color: var(--fg-warning); }
+
+/* Top bar: wordmark on the left, workspace and email on the right. */
+.arc-topbar { border-bottom: var(--stroke-default) solid var(--border-default); background: var(--surface-page); }
+.arc-topbar-in {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px;
+  max-width: 80rem; min-height: 64px; margin: 0 auto; padding: 10px 40px;
+}
+.arc-topbar-account { display: flex; flex: 1 1 auto; min-width: 0; align-items: center; justify-content: flex-end; gap: 8px 16px; }
+.arc-topbar-who { display: flex; min-width: 0; align-items: baseline; justify-content: flex-end; gap: 4px 12px; font-size: 14px; line-height: 1.4; }
+.arc-topbar-who > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.arc-topbar-ws { max-width: 28ch; font-weight: 500; color: var(--fg-primary); }
+.arc-topbar-email { max-width: 36ch; color: var(--fg-muted); }
+.arc-topbar-ws:not(:empty) + .arc-topbar-email::before { content: "·"; margin-right: 12px; color: var(--fg-muted); }
+
+/* Side nav: a title and a list of links; collapses to a row below 1024px. */
+.arc-nav { padding: 12px; }
+.arc-nav-title {
+  padding: 8px 12px 12px; border-bottom: var(--stroke-default) solid var(--border-default);
+  font: 400 24px/1.2 var(--font-display); letter-spacing: -0.03em; color: var(--fg-primary);
+}
+.arc-nav ul { display: flex; flex-direction: column; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
+.arc-nav a:not(.arc-btn) {
+  display: block; padding: 8px 12px; border-radius: var(--radius-control); color: var(--fg-secondary);
+  font-size: 14px; line-height: 1.4; text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.arc-nav a:not(.arc-btn):hover { background: var(--surface-nested); color: var(--fg-primary); }
+
+/* Feedback. */
+.arc-muted { color: var(--fg-muted); }
+.arc-status { margin: 0; font-size: 14px; line-height: 1.55; color: var(--fg-muted); overflow-wrap: anywhere; }
+.arc-status--bad { color: var(--fg-critical); }
+/* An error the page cannot go on from. */
+.arc-banner {
+  margin: 0; padding: 12px 16px; border: var(--stroke-default) solid var(--border-critical); border-radius: var(--radius-container);
+  background: var(--bg-critical); color: var(--fg-critical); font-size: 14px; line-height: 1.55; overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023.98px) {
+  .arc-nav { display: flex; align-items: center; padding: 6px; }
+  .arc-nav-title { display: none; }
+  .arc-nav ul { flex-direction: row; flex-wrap: wrap; margin: 0; }
+}
+
+@media (max-width: 640px) {
+  .arc-topbar-in { padding: 10px 16px; }
+  .arc-topbar-account { display: contents; }
+  .arc-topbar-who { order: 3; flex-basis: 100%; flex-direction: column; align-items: flex-start; gap: 0; }
+  .arc-topbar-who > span { max-width: 100%; }
+  .arc-topbar-ws:not(:empty) + .arc-topbar-email::before { content: none; }
+}
+
+/* Touch screens: every control at least 40px tall, and 16px fields so iOS does not zoom. */
+@media (pointer: coarse), (max-width: 640px) {
+  .arc-btn:not(.arc-btn--lg):not(.arc-btn--wide) { min-height: 40px; }
+  .arc-nav a:not(.arc-btn) { display: flex; align-items: center; min-height: 40px; }
+  .arc-field { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 1ms !important; animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+  .arc-btn--primary:not(:disabled):hover { transform: none; }
+}

@@ -1,0 +1,28 @@
+:root {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Geist Variable", "Geist", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "SFMono-Regular", Menlo, Monaco, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 56px;
+  --space-11: 64px;
+  --section-y: var(--space-11);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 120ms;
+  --duration-med: 200ms;
+}
+
+@media (max-width: 750px) {
+  :root {
+    --section-y: var(--space-8);
+  }
+}

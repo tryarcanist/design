@@ -1,0 +1,7 @@
+/* Stroke widths for hand-written CSS; named `stroke` because `--border-*` is the color property. */
+
+:root {
+  --stroke-default: 1px; /* hairlines, card edges, inputs, dividers */
+  --stroke-emphasis: 2px; /* selected nav rail, quote rule, live left bar */
+  --stroke-focus: 2px; /* keyboard focus outline */
+}

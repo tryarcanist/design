@@ -1,0 +1,75 @@
+/* Tailwind bridge: roles become utilities, primitives never do. Import once, after `@import "tailwindcss"`. */
+
+@import "./base.css";
+@import "./primitives.css";
+@import "./color.css";
+@import "./radius.css";
+@import "./border.css"; /* plain variables, read by hand-written CSS; not Tailwind keys */
+
+@theme {
+  /* Reset first, or a deleted name falls back to Tailwind's default palette. */
+  --color-*: initial;
+
+  --background-image-hero-gradient: var(--bg-hero-gradient);
+  --color-flag: var(--bg-flag);
+  --color-surface-0: var(--surface-page);
+  --color-surface-1: var(--surface-container);
+  --color-surface-2: var(--surface-nested);
+  --color-surface-3: var(--surface-overlay);
+
+  --color-text-primary: var(--fg-primary);
+  --color-text-secondary: var(--fg-secondary);
+  --color-text-muted: var(--fg-muted);
+  --color-text-inverse: var(--fg-inverse);
+
+  --color-border: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-border-hover: var(--border-hover);
+  --color-border-focus: var(--border-focus);
+
+  --color-cta: var(--bg-action-primary);
+  --color-cta-hover: var(--bg-action-primary-hover);
+  --color-on-cta: var(--fg-on-action-primary);
+
+  --color-live: var(--bg-live);
+  --color-live-bright: var(--bg-live-hover);
+  --color-live-deep: var(--bg-live-active);
+  --color-live-border: var(--border-live);
+  --color-live-tint: var(--bg-live-tint);
+  --color-on-live: var(--fg-on-live);
+
+  --color-success: var(--fg-success);
+  --color-success-soft: var(--bg-success);
+  --color-success-soft-border: var(--border-success);
+
+  --color-warning: var(--fg-warning);
+  --color-warning-soft: var(--bg-warning);
+  --color-warning-soft-border: var(--border-warning);
+
+  /* Raw white for the logo mark over paintings. Not a role: don't reach for it in UI. */
+  --color-white: var(--white);
+
+  --color-accent: var(--fg-link);
+  --color-accent-soft: var(--bg-selected-tint);
+  --color-accent-soft-border: var(--border-strong);
+  --color-error: var(--fg-critical);
+  --color-error-soft: var(--bg-critical);
+  --color-error-soft-hover: var(--bg-critical-hover);
+  --color-error-soft-border: var(--border-critical);
+}
+
+@theme inline reference {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --spacing-section: var(--section-y);
+
+  /* Radius utilities read the same variables as the public shell. */
+  --radius-*: initial;
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-control: var(--radius-control);
+  --radius-container: var(--radius-container);
+  --radius-overlay: var(--radius-overlay);
+}
